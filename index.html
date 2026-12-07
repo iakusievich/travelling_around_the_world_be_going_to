@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderlust 101 | Teen English Lesson (A2+/B1)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fraunces (Display Serif) & Plus Jakarta Sans (Clean Modern Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Fraunces"', 'serif'],
+                    },
+                    colors: {
+                        sand: {
+                            50: '#FDFBF7',
+                            100: '#F7F2E9',
+                            200: '#EFE5D5',
+                            300: '#E2D0B5',
+                        },
+                        ocean: {
+                            600: '#135D66',
+                            700: '#0E4850',
+                            800: '#09343A',
+                            900: '#052226',
+                        },
+                        coral: {
+                            400: '#F27D65',
+                            500: '#E55B3C',
+                            600: '#C94426',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FDFBF7;
+            color: #1E293B;
+            background-image: radial-gradient(#E2D0B5 0.85px, transparent 0.85px);
+            background-size: 24px 24px;
+        }
+
+        /* 3D Flip Card Effect for Mystery Boarding Passes & Flashcards */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+
+        /* Boarding Pass Perforation Effect */
+        .boarding-notch {
+            position: relative;
+        }
+        .boarding-notch::before,
+        .boarding-notch::after {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background-color: #FDFBF7;
+            border-radius: 9999px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            border: 1px solid #E2D0B5;
+        }
+        .boarding-notch::before { left: -12px; }
+        .boarding-notch::after { right: -12px; }
+
+        /* Passport Stamp Animation */
+        @keyframes stampSlam {
+            0% { transform: scale(2.8) rotate(-25deg); opacity: 0; }
+            60% { transform: scale(0.92) rotate(-8deg); opacity: 1; }
+            80% { transform: scale(1.04) rotate(-11deg); }
+            100% { transform: scale(1) rotate(-10deg); opacity: 1; }
+        }
+        .stamp-animate {
+            animation: stampSlam 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Custom Scrollbar for Stage Tabs */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-coral-500 selection:text-white">
+
+    <!-- Top Navigation & Lesson Progress Header -->
+    <header class="sticky top-0 z-40 bg-sand-50/95 backdrop-blur-md border-b border-sand-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- Brand / Lesson Title -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-ocean-700 text-sand-50 flex items-center justify-center shadow-md rotate-3">
+                        <i data-lucide="compass" class="w-6 h-6 text-coral-400"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-ocean-700/10 text-ocean-700">Teens 13–14 • A2+/B1</span>
+                            <span class="text-xs font-medium text-slate-500 hidden sm:inline">45–60 Mins</span>
+                        </div>
+                        <h1 class="font-serif text-lg sm:text-xl font-bold text-ocean-900 leading-tight">
+                            Around the World & <span class="text-coral-500">be going to</span>
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Right Controls: Progress + Teacher Mode Toggle -->
+                <div class="flex items-center gap-3">
+                    <div class="hidden md:flex flex-col items-end mr-2">
+                        <span class="text-xs font-semibold text-slate-600" id="progressText">Stage 1 of 9</span>
+                        <div class="w-32 h-2 bg-sand-200 rounded-full overflow-hidden mt-1">
+                            <div id="progressBar" class="h-full bg-coral-500 transition-all duration-300" style="width: 11.1%"></div>
+                        </div>
+                    </div>
+
+                    <button id="teacherModeBtn" onclick="toggleTeacherMode()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all shadow-sm bg-white border-sand-300 text-ocean-800 hover:bg-sand-100">
+                        <i data-lucide="graduation-cap" class="w-4 h-4 text-coral-500"></i>
+                        <span>Teacher's Guide: <strong id="teacherStatus">OFF</strong></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 9-Stage Horizontal Stepper -->
+            <nav class="mt-3 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="stageNav" aria-label="Lesson Stages">
+                <!-- Populated dynamically via JS -->
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Lesson Workspace -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- Teacher Methodology Banner (Visible only when Teacher Mode is ON) -->
+        <div id="teacherBox" class="hidden mb-6 rounded-2xl bg-ocean-900 text-sand-50 p-5 shadow-lg border-l-4 border-coral-500 transition-all">
+            <div class="flex items-start justify-between gap-4">
+                <div class="flex items-center gap-2 text-coral-400 font-bold text-xs uppercase tracking-widest mb-1">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span>Teacher's Methodological Note & Answer Key</span>
+                </div>
+                <span id="teacherTiming" class="text-xs font-semibold bg-ocean-700 px-2.5 py-1 rounded-full text-sand-100">5 mins</span>
+            </div>
+            <p id="teacherAim" class="text-sm sm:text-base font-medium text-sand-100 mt-1"></p>
+            <div id="teacherTips" class="mt-3 pt-3 border-t border-ocean-700 text-xs sm:text-sm text-sand-200 space-y-1"></div>
+        </div>
+
+        <!-- Dynamic Stage Container -->
+        <div id="stageContent" class="space-y-6">
+            <!-- Active Stage Renders Here -->
+        </div>
+
+        <!-- Bottom Stage Navigation Footer -->
+        <div class="mt-10 pt-6 border-t border-sand-200 flex items-center justify-between gap-4">
+            <button id="prevBtn" onclick="changeStage(-1)" class="flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm bg-white border border-sand-300 text-ocean-800 hover:bg-sand-100 disabled:opacity-40 disabled:pointer-events-none transition shadow-sm">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                <span>Previous Stage</span>
+            </button>
+
+            <div class="text-xs font-medium text-slate-500 hidden sm:block">
+                Tip: Click any stage tab above to jump freely
+            </div>
+
+            <button id="nextBtn" onclick="changeStage(1)" class="flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm bg-ocean-700 text-white hover:bg-ocean-800 disabled:opacity-40 disabled:pointer-events-none transition shadow-md">
+                <span id="nextBtnText">Next Stage</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </main>
+
+    <!-- Custom Toast / Notification Modal (No alert() used!) -->
+    <div id="toastBanner" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-ocean-900 text-white px-5 py-3.5 rounded-2xl shadow-xl border border-ocean-700 flex items-center gap-3 max-w-sm">
+            <span id="toastIcon" class="text-xl">✈️</span>
+            <p id="toastMessage" class="text-sm font-medium"></p>
+        </div>
+    </div>
+
+    <!-- Vocabulary Quick-Lookup Modal (Used during Reading Stage) -->
+    <div id="vocabModal" class="fixed inset-0 z-50 bg-ocean-900/60 backdrop-blur-xs hidden items-center justify-center p-4" onclick="closeVocabModal(event)">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-sand-200 transform transition-all" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-coral-500/10 text-coral-600">Travel Glossary</span>
+                <button onclick="closeVocabModal()" class="p-1.5 rounded-lg hover:bg-sand-100 text-slate-500">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="flex items-center gap-3 mb-2">
+                <span id="modalEmoji" class="text-3xl">🗺️</span>
+                <div>
+                    <h3 id="modalWord" class="font-serif text-2xl font-bold text-ocean-900"></h3>
+                    <p id="modalPhonetic" class="text-xs font-mono text-slate-500"></p>
+                </div>
+            </div>
+            <p id="modalDef" class="text-slate-700 text-sm sm:text-base mt-3 leading-relaxed"></p>
+            <div class="mt-4 p-3.5 rounded-xl bg-sand-100 border border-sand-200">
+                <span class="text-xs font-bold text-ocean-700 uppercase block mb-1">Example:</span>
+                <p id="modalExample" class="text-sm italic text-slate-800"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. LESSON DATA & METHODOLOGICAL CONTENT
+        // ==========================================
+        const STAGES = [
+            {
+                id: 0,
+                shortTitle: "1. Warm-Up",
+                fullTitle: "Warm-Up: This or That? (Teen Travel Edition)",
+                icon: "flame",
+                timing: "5 mins",
+                aim: "Activate schemata, lower the affective filter, and get the student speaking spontaneously about personal travel preferences.",
+                tips: [
+                    "Ask the student to pick a side quickly and give ONE short reason ('Why?').",
+                    "Keep energy high! Share your own teacher preference to build rapport."
+                ]
+            },
+            {
+                id: 1,
+                shortTitle: "2. Lead-In",
+                fullTitle: "Intro: The Mystery Boarding Pass Challenge",
+                icon: "ticket",
+                timing: "5 mins",
+                aim: "Spark curiosity and introduce the theme of global bucket-list destinations using visual & cultural clues.",
+                tips: [
+                    "Have the student read the emoji clues and coordinates aloud before clicking to flip each boarding pass.",
+                    "Ask: 'Which of these three places would you visit first?'"
+                ]
+            },
+            {
+                id: 2,
+                shortTitle: "3. Vocabulary",
+                fullTitle: "Target Lexis: Essential Teen Travel Words",
+                icon: "book-open",
+                timing: "10 mins",
+                aim: "Pre-teach 8 B1-level travel items required for the reading text through Controlled, Semi-Controlled, and Freer practice.",
+                tips: [
+                    "Drill pronunciation & word stress (e.g., i-TIN-er-a-ry, cui-SINE).",
+                    "Controlled Answers: 1. itinerary, 2. pack light, 3. jet lag, 4. landmark, 5. currency, 6. local cuisine, 7. breathtaking, 8. off the beaten path."
+                ]
+            },
+            {
+                id: 3,
+                shortTitle: "4. Pre-Reading",
+                fullTitle: "Pre-Reading: Predict the Vlog!",
+                icon: "search",
+                timing: "3 mins",
+                aim: "Develop prediction skills using title, visual cues, and social media hashtags before reading for gist.",
+                tips: [
+                    "Encourage the student to justify their guesses based on the hashtags (#TeenSoloVlog, #OffTheBeatenPath, #BucketList2026).",
+                    "There are no 'wrong' guesses here—we will check them in Stage 5!"
+                ]
+            },
+            {
+                id: 4,
+                shortTitle: "5. Reading",
+                fullTitle: "Reading: Maya's 14-Day Global Vlog Script",
+                icon: "file-text",
+                timing: "7 mins",
+                aim: "Read for gist and detail while noticing target vocabulary and 'be going to' structures in an authentic teen context.",
+                tips: [
+                    "Have the student read aloud in paragraphs (great for fluency) or read silently first.",
+                    "Remind the student they can click any highlighted orange word for an instant glossary card."
+                ]
+            },
+            {
+                id: 5,
+                shortTitle: "6. Post-Reading",
+                fullTitle: "Post-Reading: Fact Check & Teen Debate",
+                icon: "check-circle-2",
+                timing: "5 mins",
+                aim: "Check reading comprehension (True / False / Not Given) and personalize the text through critical thinking.",
+                tips: [
+                    "Answers: 1. False (she's 14, travelling with her older brother Leo), 2. True, 3. Not Given (she mentions the bullet train, not the ticket price), 4. False (she hates jet lag), 5. True.",
+                    "Use the discussion prompts to naturally elicit future plans ('What are you going to try?')."
+                ]
+            },
+            {
+                id: 6,
+                shortTitle: "7. Grammar",
+                fullTitle: "Grammar Focus: Future Plans with 'be going to'",
+                icon: "sparkles",
+                timing: "12 mins",
+                aim: "Clarify form, meaning, and pronunciation of 'be going to' for intentions/plans, followed by Controlled, Semi-Controlled, and Freer tasks.",
+                tips: [
+                    "Highlight the common teen error: forgetting 'be' ('I going to visit') or 'to' ('She is going visit').",
+                    "Controlled Answers: 1. am ('m) going to pack, 2. isn't going to stay, 3. Are ... going to try, 4. are ('re) going to take, 5. isn't going to buy.",
+                    "Semi-Controlled Answers: 1. We are going to explore Tokyo tomorrow. / 2. He isn't going to take a big suitcase. / 3. Are they going to visit Machu Picchu?"
+                ]
+            },
+            {
+                id: 7,
+                shortTitle: "8. Speaking",
+                fullTitle: "Speaking: Travel Vlogger Pitch Challenge",
+                icon: "mic",
+                timing: "8 mins",
+                aim: "Provide freer oral fluency practice combining target travel lexis and 'be going to' in a creative roleplay.",
+                tips: [
+                    "Use the built-in 60-second timer! Challenge the student to speak like an energetic YouTuber/TikToker.",
+                    "Note down 2 great sentences and 1 gentle correction for delayed feedback."
+                ]
+            },
+            {
+                id: 8,
+                shortTitle: "9. Wrap-Up",
+                fullTitle: "Wrap-Up: Digital Passport Exit Ticket",
+                icon: "award",
+                timing: "5 mins",
+                aim: "Consolidate learning, celebrate progress, and end on a motivating, memorable note.",
+                tips: [
+                    "Ask the student to share one real plan for this weekend using 'be going to'.",
+                    "Click 'Stamp My Passport' together to celebrate completing the lesson!"
+                ]
+            }
+        ];
+
+        const THIS_OR_THAT = [
+            {
+                id: "seat",
+                a: { title: "Window Seat 🪟", desc: "Cloud photos & leaning against the wall" },
+                b: { title: "Aisle Seat 🚶", desc: "Easy bathroom access & extra legroom" },
+                prompt: "How do you pass the time on a 6-hour flight?"
+            },
+            {
+                id: "food",
+                a: { title: "Street Food Stall 🌮", desc: "Cheap, authentic, and buzzing with locals" },
+                b: { title: "Fancy Rooftop Café 🍽️", desc: "Aesthetic views & aesthetic plates" },
+                prompt: "What's the most unusual food you've ever tried?"
+            },
+            {
+                id: "vibe",
+                a: { title: "Neon Mega-City 🏙️", desc: "Tokyo, NYC, Seoul — 24/7 energy" },
+                b: { title: "Wild Nature & Mountains 🏔️", desc: "Iceland, Peru — waterfalls & stargazing" },
+                prompt: "Which one makes better photos for your feed?"
+            },
+            {
+                id: "bag",
+                a: { title: "One Backpack Only 🎒", desc: "Fast, light, zero waiting at baggage claim" },
+                b: { title: "Giant Rolling Suitcase 🧳", desc: "3 outfits per day just in case!" },
+                prompt: "Are you an over-packer or a minimalist?"
+            }
+        ];
+
+        const BOARDING_PASSES = [
+            {
+                code: "HND",
+                city: "Tokyo, Japan",
+                flight: "WL-2026",
+                coords: "35.6762° N, 139.6503° E",
+                clues: "🍜 🚄 🌸 🎮",
+                hint: "Home to the world's busiest pedestrian crossing, bullet trains, and anime districts!",
+                fact: "Fun Fact: You can buy hot soup, umbrellas, and fresh fruit from vending machines on almost every street!"
+            },
+            {
+                code: "KEF",
+                city: "Reykjavik, Iceland",
+                flight: "WL-804",
+                coords: "64.1466° N, 21.9426° W",
+                clues: "🌋 🌌 ♨️ 🧊",
+                hint: "The 'Land of Fire and Ice' where you can swim in warm blue lagoons while snow falls around you.",
+                fact: "Fun Fact: In winter, neon-green Northern Lights dance right across the night sky!"
+            },
+            {
+                code: "CUZ",
+                city: "Cusco & Machu Picchu, Peru",
+                flight: "WL-519",
+                coords: "13.1631° S, 72.5450° W",
+                clues: "🦙 🏔️ 🏛️ 🥾",
+                hint: "High in the Andes mountains lies a mysterious 15th-century Inca citadel above the clouds.",
+                fact: "Fun Fact: Friendly llamas and alpacas roam freely around the ancient stone ruins!"
+            }
+        ];
+
+        const VOCAB_LIST = [
+            {
+                word: "itinerary",
+                phonetic: "/aɪˈtɪn.ər.er.i/ (noun)",
+                emoji: "🗓️",
+                def: "A detailed plan or schedule of your journey, including places to visit and times.",
+                example: "Our 10-day itinerary includes three museums, a night market, and a boat tour."
+            },
+            {
+                word: "landmark",
+                phonetic: "/ˈlænd.mɑːrk/ (noun)",
+                emoji: "🗼",
+                def: "A famous building, monument, or natural place that is easy to recognize.",
+                example: "The Eiffel Tower is the most famous landmark in Paris."
+            },
+            {
+                word: "local cuisine",
+                phonetic: "/ˈləʊ.kəl kwɪˈziːn/ (noun phrase)",
+                emoji: "🍜",
+                def: "Traditional food and dishes cooked in a specific country or region.",
+                example: "When I visit Thailand, I definitely want to try the spicy local cuisine."
+            },
+            {
+                word: "pack light",
+                phonetic: "/pæk laɪt/ (verb phrase)",
+                emoji: "🎒",
+                def: "To take only a small amount of clothes and luggage when travelling.",
+                example: "We're going to pack light so we don't have to pay extra airline fees."
+            },
+            {
+                word: "breathtaking",
+                phonetic: "/ˈbreθˌteɪ.kɪŋ/ (adjective)",
+                emoji: "🤩",
+                def: "Extremely exciting, beautiful, or surprising—taking your breath away!",
+                example: "The view from the top of the volcano was absolutely breathtaking."
+            },
+            {
+                word: "currency",
+                phonetic: "/ˈkʌr.ən.si/ (noun)",
+                emoji: "💴",
+                def: "The system of money used in a particular country (e.g., Yen, Euro, Dollar).",
+                example: "Don't forget to exchange your money into the local currency at the airport."
+            },
+            {
+                word: "jet lag",
+                phonetic: "/ˈdʒet læɡ/ (noun)",
+                emoji: "😴",
+                def: "The tired and confused feeling you get after a long flight across different time zones.",
+                example: "After flying from London to Tokyo, I had terrible jet lag for two days."
+            },
+            {
+                word: "off the beaten path",
+                phonetic: "/ɒf ðə ˈbiː.tən pɑːθ/ (idiom)",
+                emoji: "🧭",
+                def: "In a quiet, unusual place that not many tourists know about or visit.",
+                example: "Instead of crowded beaches, we found a hidden waterfall off the beaten path."
+            }
+        ];
+
+        const VOCAB_QUIZ = [
+            {
+                q: "Before we fly, let's check our ______ to see which museum we are visiting on Tuesday.",
+                options: ["currency", "itinerary", "jet lag"],
+                answer: "itinerary"
+            },
+            {
+                q: "I only have a small backpack because I always try to ______ on summer trips.",
+                options: ["pack light", "local cuisine", "landmark"],
+                answer: "pack light"
+            },
+            {
+                q: "After a 12-hour flight from New York to Seoul, Maya fell asleep at 4 PM because of ______.",
+                options: ["breathtaking", "jet lag", "currency"],
+                answer: "jet lag"
+            },
+            {
+                q: "Big Ben in London and the Colosseum in Rome are world-famous ______.",
+                options: ["landmarks", "currencies", "itineraries"],
+                answer: "landmarks"
+            },
+            {
+                q: "You can't use Euros in Japan; you need to get some Japanese Yen, which is their ______.",
+                options: ["local cuisine", "jet lag", "currency"],
+                answer: "currency"
+            },
+            {
+                q: "Forget tourist traps! Let's find a cool skatepark ______ where real locals hang out.",
+                options: ["off the beaten path", "pack light", "landmark"],
+                answer: "off the beaten path"
+            }
+        ];
+
+        // ==========================================
+        // 2. APPLICATION STATE
+        // ==========================================
+        let currentStage = 0;
+        let teacherMode = false;
+
+        // Interactive user state persisted across stage switches
+        const state = {
+            warmUpChoices: {},
+            flippedPasses: {},
+            flippedVocab: {},
+            vocabTab: 'cards', // 'cards', 'controlled', 'semi', 'freer'
+            vocabQuizAnswers: {},
+            vocabQuizChecked: false,
+            semiVocab: ["", "", ""],
+            freerVocabStory: "",
+            predictions: {},
+            postReadingAnswers: {},
+            postReadingChecked: false,
+            grammarTab: 'rules', // 'rules', 'controlled', 'semi', 'freer'
+            grammarControlled: ["", "", "", "", ""],
+            grammarControlledChecked: false,
+            grammarUnscramble: ["", "", ""],
+            grammarUnscrambleChecked: false,
+            dreamPlan: {
+                dest: "",
+                transport: "",
+                landmark: "",
+                food: "",
+                notGoing: ""
+            },
+            generatedPlan: "",
+            speakingPromptIdx: 0,
+            timerSeconds: 60,
+            timerInterval: null,
+            timerRunning: false,
+            wrapChecklist: [false, false, false],
+            weekendPlan: "",
+            passportStamped: false
+        };
+
+        // ==========================================
+        // 3. CORE UI & NAVIGATION FUNCTIONS
+        // ==========================================
+        function init() {
+            renderStageNav();
+            renderCurrentStage();
+            lucide.createIcons();
+        }
+
+        function toggleTeacherMode() {
+            teacherMode = !teacherMode;
+            const btn = document.getElementById('teacherModeBtn');
+            const status = document.getElementById('teacherStatus');
+            const box = document.getElementById('teacherBox');
+
+            if (teacherMode) {
+                status.textContent = "ON";
+                btn.classList.remove('bg-white', 'text-ocean-800');
+                btn.classList.add('bg-ocean-900', 'text-white', 'border-ocean-900');
+                box.classList.remove('hidden');
+                showToast("Teacher's Guide activated! Aims & answer keys visible.", "👩‍🏫");
+            } else {
+                status.textContent = "OFF";
+                btn.classList.add('bg-white', 'text-ocean-800');
+                btn.classList.remove('bg-ocean-900', 'text-white', 'border-ocean-900');
+                box.classList.add('hidden');
+            }
+            updateTeacherBanner();
+        }
+
+        function updateTeacherBanner() {
+            const stage = STAGES[currentStage];
+            document.getElementById('teacherTiming').textContent = `⏱️ ${stage.timing}`;
+            document.getElementById('teacherAim').textContent = `🎯 Stage Aim: ${stage.aim}`;
+            const tipsEl = document.getElementById('teacherTips');
+            tipsEl.innerHTML = stage.tips.map(t => `<div class="flex items-start gap-2"><span class="text-coral-400">•</span><span>${t}</span></div>`).join('');
+        }
+
+        function renderStageNav() {
+            const nav = document.getElementById('stageNav');
+            nav.innerHTML = STAGES.map((stage, idx) => {
+                const isActive = idx === currentStage;
+                const isPast = idx < currentStage;
+                return `
+                    <button onclick="goToStage(${idx})"
+                        class="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+                            isActive
+                                ? 'bg-ocean-700 text-white shadow-sm'
+                                : isPast
+                                    ? 'bg-sand-200/80 text-ocean-900 hover:bg-sand-200'
+                                    : 'bg-white text-slate-600 border border-sand-200 hover:bg-sand-100'
+                        }">
+                        <i data-lucide="${stage.icon}" class="w-3.5 h-3.5 ${isActive ? 'text-coral-400' : 'text-ocean-600'}"></i>
+                        <span>${stage.shortTitle}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function goToStage(idx) {
+            if (idx < 0 || idx >= STAGES.length) return;
+            stopTimer();
+            currentStage = idx;
+            renderStageNav();
+            renderCurrentStage();
+            updateProgress();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function changeStage(delta) {
+            goToStage(currentStage + delta);
+        }
+
+        function updateProgress() {
+            const pct = ((currentStage + 1) / STAGES.length) * 100;
+            document.getElementById('progressBar').style.width = `${pct}%`;
+            document.getElementById('progressText').textContent = `Stage ${currentStage + 1} of ${STAGES.length}`;
+
+            document.getElementById('prevBtn').disabled = currentStage === 0;
+            const nextBtn = document.getElementById('nextBtn');
+            const nextBtnText = document.getElementById('nextBtnText');
+            if (currentStage === STAGES.length - 1) {
+                nextBtn.disabled = true;
+                nextBtnText.textContent = "Lesson Complete";
+            } else {
+                nextBtn.disabled = false;
+                nextBtnText.textContent = "Next Stage";
+            }
+        }
+
+        function showToast(msg, icon = "✈️") {
+            const banner = document.getElementById('toastBanner');
+            document.getElementById('toastMessage').textContent = msg;
+            document.getElementById('toastIcon').textContent = icon;
+            banner.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(window.toastTimeout);
+            window.toastTimeout = setTimeout(() => {
+                banner.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+
+        // ==========================================
+        // 4. STAGE RENDERERS (STAGES 1 TO 9)
+        // ==========================================
+        function renderCurrentStage() {
+            updateTeacherBanner();
+            const container = document.getElementById('stageContent');
+            const stage = STAGES[currentStage];
+
+            const headerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-coral-600">Stage ${currentStage + 1} of 9 • ${stage.timing}</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ocean-900 mt-0.5">${stage.fullTitle}</h2>
+                    </div>
+                </div>
+            `;
+
+            let bodyHTML = '';
+            switch (currentStage) {
+                case 0: bodyHTML = renderStage1WarmUp(); break;
+                case 1: bodyHTML = renderStage2LeadIn(); break;
+                case 2: bodyHTML = renderStage3Vocabulary(); break;
+                case 3: bodyHTML = renderStage4PreReading(); break;
+                case 4: bodyHTML = renderStage5Reading(); break;
+                case 5: bodyHTML = renderStage6PostReading(); break;
+                case 6: bodyHTML = renderStage7Grammar(); break;
+                case 7: bodyHTML = renderStage8Speaking(); break;
+                case 8: bodyHTML = renderStage9WrapUp(); break;
+            }
+
+            container.innerHTML = headerHTML + bodyHTML;
+            lucide.createIcons();
+        }
+
+        // --- STAGE 1: WARM-UP ---
+        function renderStage1WarmUp() {
+            return `
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-sand-200">
+                    <p class="text-slate-600 text-sm sm:text-base mb-6">
+                        ⚡ <strong>Rapid-Fire Round:</strong> Tap your travel style for each pair below, then explain your choice in 1–2 sentences!
+                    </p>
+                    <div class="space-y-5">
+                        ${THIS_OR_THAT.map((item, index) => {
+                            const chosen = state.warmUpChoices[item.id];
+                            return `
+                                <div class="p-4 sm:p-5 rounded-2xl bg-sand-50 border border-sand-200">
+                                    <div class="text-xs font-bold uppercase tracking-wider text-ocean-700 mb-3">Round ${index + 1}</div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <button onclick="selectWarmUp('${item.id}', 'a')" class="text-left p-4 rounded-xl border-2 transition-all ${
+                                            chosen === 'a'
+                                                ? 'border-coral-500 bg-coral-500/10 shadow-sm'
+                                                : 'border-sand-200 bg-white hover:border-ocean-600'
+                                        }">
+                                            <div class="flex items-center justify-between">
+                                                <span class="font-bold text-ocean-900 text-base sm:text-lg">${item.a.title}</span>
+                                                ${chosen === 'a' ? '<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-coral-500 text-white">Picked!</span>' : ''}
+                                            </div>
+                                            <p class="text-xs sm:text-sm text-slate-600 mt-1">${item.a.desc}</p>
+                                        </button>
+
+                                        <button onclick="selectWarmUp('${item.id}', 'b')" class="text-left p-4 rounded-xl border-2 transition-all ${
+                                            chosen === 'b'
+                                                ? 'border-coral-500 bg-coral-500/10 shadow-sm'
+                                                : 'border-sand-200 bg-white hover:border-ocean-600'
+                                        }">
+                                            <div class="flex items-center justify-between">
+                                                <span class="font-bold text-ocean-900 text-base sm:text-lg">${item.b.title}</span>
+                                                ${chosen === 'b' ? '<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-coral-500 text-white">Picked!</span>' : ''}
+                                            </div>
+                                            <p class="text-xs sm:text-sm text-slate-600 mt-1">${item.b.desc}</p>
+                                        </button>
+                                    </div>
+                                    ${chosen ? `
+                                        <div class="mt-3 pt-3 border-t border-sand-200 flex items-center gap-2 text-sm text-ocean-800">
+                                            <i data-lucide="message-circle" class="w-4 h-4 text-coral-500 shrink-0"></i>
+                                            <span><strong>Follow-up:</strong> ${item.prompt}</span>
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectWarmUp(id, side) {
+            state.warmUpChoices[id] = side;
+            renderCurrentStage();
+        }
+
+        // --- STAGE 2: INTRO / MYSTERY BOARDING PASS ---
+        function renderStage2LeadIn() {
+            return `
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-sand-200">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                        <p class="text-slate-600 text-sm sm:text-base">
+                            🎫 <strong>Your Mission:</strong> You just won 3 mystery plane tickets! Look at the emoji clues and coordinates, guess the destination, then <strong>tap each boarding pass to flip it</strong>.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        ${BOARDING_PASSES.map((pass, idx) => {
+                            const isFlipped = !!state.flippedPasses[idx];
+                            return `
+                                <div class="perspective-1000 h-80 cursor-pointer group" onclick="toggleBoardingPass(${idx})">
+                                    <div class="relative w-full h-full transform-style-3d ${isFlipped ? 'rotate-y-180' : ''}">
+                                        
+                                        <!-- FRONT OF BOARDING PASS -->
+                                        <div class="backface-hidden absolute inset-0 rounded-3xl bg-sand-100 border-2 border-sand-300 shadow-md flex flex-col justify-between overflow-hidden">
+                                            <div class="bg-ocean-700 text-white px-5 py-3 flex items-center justify-between">
+                                                <span class="text-xs font-bold tracking-widest uppercase">Mystery Pass #${idx + 1}</span>
+                                                <span class="font-mono text-xs bg-ocean-900 px-2 py-0.5 rounded">${pass.flight}</span>
+                                            </div>
+
+                                            <div class="p-5 text-center flex-1 flex flex-col justify-center">
+                                                <div class="text-xs font-mono text-slate-500 mb-2">${pass.coords}</div>
+                                                <div class="text-4xl tracking-widest my-3">${pass.clues}</div>
+                                                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${pass.hint}</p>
+                                            </div>
+
+                                            <div class="boarding-notch border-t border-dashed border-sand-300 bg-white px-5 py-3 text-center">
+                                                <span class="text-xs font-bold text-coral-600 flex items-center justify-center gap-1.5 group-hover:scale-105 transition">
+                                                    <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i> Tap to Reveal Destination
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        <!-- BACK OF BOARDING PASS (REVEALED) -->
+                                        <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-3xl bg-ocean-800 text-white border-2 border-ocean-600 shadow-lg flex flex-col justify-between overflow-hidden">
+                                            <div class="bg-coral-500 text-white px-5 py-3 flex items-center justify-between">
+                                                <span class="text-xs font-bold tracking-widest uppercase">Destination Unlocked!</span>
+                                                <span class="font-mono font-bold text-sm">${pass.code}</span>
+                                            </div>
+
+                                            <div class="p-5 flex-1 flex flex-col justify-center text-center">
+                                                <div class="text-3xl mb-2">✈️</div>
+                                                <h3 class="font-serif text-2xl font-bold text-sand-50 mb-3">${pass.city}</h3>
+                                                <div class="p-3 rounded-xl bg-ocean-900/70 text-xs sm:text-sm text-sand-100 leading-relaxed">
+                                                    ${pass.fact}
+                                                </div>
+                                            </div>
+
+                                            <div class="bg-ocean-900 px-5 py-3 text-center text-xs text-sand-200">
+                                                💬 Would you visit here? Why?
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleBoardingPass(idx) {
+            state.flippedPasses[idx] = !state.flippedPasses[idx];
+            renderCurrentStage();
+        }
+
+        // --- STAGE 3: VOCABULARY (FLASHCARDS + CONTROLLED + SEMI + FREER) ---
+        function renderStage3Vocabulary() {
+            const tabs = [
+                { id: 'cards', label: '1. Flashcards (8 Words)', icon: 'layers' },
+                { id: 'controlled', label: '2. Controlled Quiz', icon: 'check-square' },
+                { id: 'semi', label: '3. Semi-Controlled', icon: 'edit-3' },
+                { id: 'freer', label: '4. Freer Challenge', icon: 'sparkles' }
+            ];
+
+            let subContent = '';
+
+            if (state.vocabTab === 'cards') {
+                subContent = `
+                    <p class="text-slate-600 text-sm mb-5">
+                        Tap any card to flip between the <strong>word + pronunciation</strong> and its <strong>meaning + example sentence</strong>.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        ${VOCAB_LIST.map((item, idx) => {
+                            const flipped = !!state.flippedVocab[idx];
+                            return `
+                                <div onclick="toggleVocabCard(${idx})" class="cursor-pointer rounded-2xl p-5 min-h-[190px] flex flex-col justify-between transition-all border-2 shadow-xs ${
+                                    flipped
+                                        ? 'bg-ocean-800 text-white border-ocean-700'
+                                        : 'bg-sand-50 hover:bg-white text-ocean-900 border-sand-200 hover:border-coral-400'
+                                }">
+                                    ${!flipped ? `
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-3xl">${item.emoji}</span>
+                                            <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded-full bg-sand-200 text-ocean-800">Tap to flip</span>
+                                        </div>
+                                        <div class="my-3">
+                                            <h3 class="font-serif text-xl font-bold">${item.word}</h3>
+                                            <p class="text-xs font-mono text-slate-500 mt-1">${item.phonetic}</p>
+                                        </div>
+                                        <div class="text-xs text-coral-600 font-semibold">See definition →</div>
+                                    ` : `
+                                        <div>
+                                            <div class="flex items-center justify-between mb-2">
+                                                <span class="font-bold text-coral-400 text-sm">${item.word}</span>
+                                                <span>${item.emoji}</span>
+                                            </div>
+                                            <p class="text-xs sm:text-sm text-sand-100 leading-snug">${item.def}</p>
+                                        </div>
+                                        <p class="text-xs italic text-sand-200 mt-3 pt-2 border-t border-ocean-700">"${item.example}"</p>
+                                    `}
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+            } else if (state.vocabTab === 'controlled') {
+                subContent = `
+                    <p class="text-slate-600 text-sm mb-5">
+                        <strong>Controlled Practice:</strong> Choose the correct travel word or phrase to complete each sentence.
+                    </p>
+                    <div class="space-y-4">
+                        ${VOCAB_QUIZ.map((item, qIdx) => {
+                            const userAns = state.vocabQuizAnswers[qIdx];
+                            return `
+                                <div class="p-4 rounded-2xl bg-sand-50 border border-sand-200">
+                                    <p class="font-medium text-ocean-900 text-sm sm:text-base mb-3">${qIdx + 1}. ${item.q}</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        ${item.options.map(opt => {
+                                            const isSelected = userAns === opt;
+                                            let btnStyle = 'bg-white border-sand-300 text-slate-700 hover:border-ocean-600';
+                                            if (state.vocabQuizChecked) {
+                                                if (opt === item.answer) {
+                                                    btnStyle = 'bg-emerald-600 border-emerald-600 text-white font-bold';
+                                                } else if (isSelected && opt !== item.answer) {
+                                                    btnStyle = 'bg-rose-500 border-rose-500 text-white';
+                                                }
+                                            } else if (isSelected) {
+                                                btnStyle = 'bg-ocean-700 border-ocean-700 text-white font-semibold';
+                                            }
+                                            return `
+                                                <button onclick="selectVocabQuiz(${qIdx}, '${opt}')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm border transition ${btnStyle}">
+                                                    ${opt}
+                                                </button>
+                                            `;
+                                        }).join('')}
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                    <div class="mt-6 flex items-center gap-4">
+                        <button onclick="checkVocabQuiz()" class="px-5 py-2.5 rounded-xl bg-coral-500 hover:bg-coral-600 text-white font-semibold text-sm shadow-sm transition">
+                            Check Answers
+                        </button>
+                        <button onclick="resetVocabQuiz()" class="px-4 py-2.5 rounded-xl bg-sand-200 hover:bg-sand-300 text-ocean-900 font-semibold text-sm transition">
+                            Reset
+                        </button>
+                    </div>
+                `;
+            } else if (state.vocabTab === 'semi') {
+                const prompts = [
+                    "📸 Caption 1: \"First day in Tokyo and my ______ is crazy! Right now we are...\"",
+                    "📸 Caption 2: \"Forget big tourist buses! Today we went ______ and found...\"",
+                    "📸 Caption 3: \"I survived 10 hours on the plane with zero ______, and now I'm eating...\""
+                ];
+                subContent = `
+                    <p class="text-slate-600 text-sm mb-5">
+                        <strong>Semi-Controlled Practice:</strong> Imagine you are a teen travel vlogger posting on Instagram/TikTok. Complete these 3 captions using the prompts!
+                    </p>
+                    <div class="space-y-4">
+                        ${prompts.map((p, idx) => `
+                            <div class="p-4 rounded-2xl bg-sand-50 border border-sand-200">
+                                <label class="block text-sm font-semibold text-ocean-900 mb-2">${p}</label>
+                                <input type="text" value="${state.semiVocab[idx]}" oninput="state.semiVocab[${idx}] = this.value"
+                                    placeholder="Type your completion here..."
+                                    class="w-full px-4 py-2.5 rounded-xl bg-white border border-sand-300 text-sm focus:outline-none focus:border-ocean-600" />
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="mt-4 text-xs text-slate-500">
+                        💬 Read your captions aloud to your teacher or partner with vlogger energy!
+                    </div>
+                `;
+            } else if (state.vocabTab === 'freer') {
+                subContent = `
+                    <div class="p-5 rounded-2xl bg-ocean-900 text-sand-50">
+                        <h3 class="font-serif text-xl font-bold text-coral-400 mb-2">🎬 Freer Practice: Dream Trip Mini-Pitch</h3>
+                        <p class="text-sm text-sand-100 mb-4">
+                            Write a short 3–4 sentence message to your best friend about a dream trip. Try to include <strong>at least 4 words</strong> from the word bank below!
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            ${VOCAB_LIST.map(v => `<span class="text-xs px-2.5 py-1 rounded-full bg-ocean-700 text-sand-100 border border-ocean-600">${v.word}</span>`).join('')}
+                        </div>
+                        <textarea rows="4" oninput="state.freerVocabStory = this.value"
+                            placeholder="Hey! Next summer I'm going to visit... We are going to pack light and..."
+                            class="w-full p-4 rounded-xl bg-ocean-800 border border-ocean-600 text-white placeholder-sand-300/60 text-sm focus:outline-none focus:border-coral-400">${state.freerVocabStory}</textarea>
+                        <div class="mt-3 flex justify-end">
+                            <button onclick="showToast('Awesome mini-pitch! Share it aloud with your teacher.', '🌟')" class="px-4 py-2 rounded-xl bg-coral-500 hover:bg-coral-600 text-white text-xs font-bold transition">
+                                Save & Ready to Share
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-sand-200">
+                    <!-- Sub-tabs for Vocabulary Progression -->
+                    <div class="flex flex-wrap gap-2 pb-5 mb-6 border-b border-sand-200">
+                        ${tabs.map(t => `
+                            <button onclick="setVocabTab('${t.id}')" class="flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition ${
+                                state.vocabTab === t.id
+                                    ? 'bg-ocean-700 text-white shadow-xs'
+                                    : 'bg-sand-100 text-ocean-800 hover:bg-sand-200'
+                            }">
+                                <i data-lucide="${t.icon}" class="w-4 h-4"></i>
+                                <span>${t.label}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                    ${subContent}
+                </div>
+            `;
+        }
+
+        function setVocabTab(tabId) {
+            state.vocabTab = tabId;
+            renderCurrentStage();
+        }
+        function toggleVocabCard(idx) {
+            state.flippedVocab[idx] = !state.flippedVocab[idx];
+            renderCurrentStage();
+        }
+        function selectVocabQuiz(qIdx, opt) {
+            if (state.vocabQuizChecked) return;
+            state.vocabQuizAnswers[qIdx] = opt;
+            renderCurrentStage();
+        }
+        function checkVocabQuiz() {
+            state.vocabQuizChecked = true;
+            let score = 0;
+            VOCAB_QUIZ.forEach((item, idx) => {
+                if (state.vocabQuizAnswers[idx] === item.answer) score++;
+            });
+            showToast(`You scored ${score} / ${VOCAB_QUIZ.length}!`, score === VOCAB_QUIZ.length ? "🏆" : "👏");
+            renderCurrentStage();
+        }
+        function resetVocabQuiz() {
+            state.vocabQuizAnswers = {};
+            state.vocabQuizChecked = false;
+            renderCurrentStage();
+        }
+
+        // --- STAGE 4: PRE-READING ---
+        function renderStage4PreReading() {
+            const items = [
+                "Maya is going to travel completely alone without any family members.",
+                "She is going to visit at least one destination from our Mystery Boarding Passes.",
+                "She is going to stay in expensive 5-star luxury hotels every night.",
+                "She plans to try unusual local food and visit places away from tourists."
+            ];
+
+            return `
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-sand-200">
+                    <div class="rounded-2xl bg-gradient-to-br from-ocean-800 to-ocean-900 text-white p-6 mb-6 relative overflow-hidden">
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-coral-500 text-white">#TeenTravelVlog</span>
+                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-ocean-700 text-sand-100">#OffTheBeatenPath</span>
+                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-ocean-700 text-sand-100">#BucketList2026</span>
+                        </div>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-sand-50">
+                            "14 Days, 3 Countries: My Ultimate Teen Adventure!"
+                        </h3>
+                        <p class="text-xs sm:text-sm text-sand-200 mt-2">Posted by <strong>@MayaExplores (Age 14)</strong> • 42.8K Subscribers</p>
+                    </div>
+
+                    <p class="text-slate-700 text-sm sm:text-base font-medium mb-4">
+                        🔮 <strong>Before you read:</strong> Look at the title and hashtags above. Which statements do you think are <strong>TRUE</strong> in Maya's blog? Toggle your predictions!
+                    </p>
+
+                    <div class="space-y-3">
+                        ${items.map((stmt, idx) => {
+                            const val = state.predictions[idx];
+                            return `
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-sand-50 border border-sand-200">
+                                    <span class="text-sm sm:text-base text-ocean-900 font-medium">${idx + 1}. ${stmt}</span>
+                                    <div class="flex items-center gap-2 shrink-0">
+                                        <button onclick="setPrediction(${idx}, 'yes')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border transition ${
+                                            val === 'yes' ? 'bg-ocean-700 text-white border-ocean-700' : 'bg-white text-slate-600 border-sand-300'
+                                        }">👍 Likely True</button>
+                                        <button onclick="setPrediction(${idx}, 'no')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border transition ${
+                                            val === 'no' ? 'bg-coral-500 text-white border-coral-500' : 'bg-white text-slate-600 border-sand-300'
+                                        }">👎 Doubt It</button>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function setPrediction(idx, choice) {
+            state.predictions[idx] = choice;
+            renderCurrentStage();
+        }
+
+        // --- STAGE 5: READING ---
+        function renderStage5Reading() {
+            const hl = (word) => `<button onclick="openVocabModal('${word}')" class="inline font-bold text-coral-600 underline decoration-coral-400 decoration-2 underline-offset-2 hover:bg-coral-500/10 px-1 rounded transition cursor-pointer" title="Click for definition">${word}</button>`;
+
+            return `
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-sand-200">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-sand-200">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-full bg-coral-500 text-white font-serif font-bold text-lg flex items-center justify-center">M</div>
+                            <div>
+                                <h3 class="font-bold text-ocean-900 text-base">Maya's Travel Blog</h3>
+                                <p class="text-xs text-slate-500">Tap any <span class="text-coral-600 font-bold underline">highlighted word</span> for a quick dictionary card!</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-sand-100 text-ocean-800 border border-sand-200">Reading Time: ~2 mins</span>
+                    </div>
+
+                    <article class="space-y-4 text-slate-800 text-base sm:text-[17px] leading-relaxed">
+                        <p>
+                            What’s up, guys! Welcome back to my channel. If you saw my last video, you know I’m 14 and totally obsessed with exploring the world. Next month, my older brother Leo and I <strong>are going to fly</strong> across the globe for two whole weeks! We have been planning our ${hl('itinerary')} for six months, and I can’t wait to share our plans with you.
+                        </p>
+                        <p>
+                            First, we <strong>are going to land</strong> in Tokyo, Japan. Because we are taking three different flights, we <strong>are going to</strong> ${hl('pack light')}—just one carry-on backpack each! As soon as we arrive, I’m probably going to have terrible ${hl('jet lag')}, so on Day 1 we <strong>aren't going to do</strong> anything crazy. We are just going to exchange our money into Japanese Yen (the local ${hl('currency')}) and walk around Shibuya Crossing.
+                        </p>
+                        <p>
+                            On Day 3, we <strong>are going to take</strong> the super-fast bullet train to Mount Fuji, Japan's most famous ${hl('landmark')}. Leo isn't a fan of crowded tourist buses, so we <strong>are going to hike</strong> a quiet forest trail ${hl('off the beaten path')} to get ${hl('breathtaking')} photos for our vlog.
+                        </p>
+                        <p>
+                            After Japan, we are flying to Peru! I’m super excited to try the ${hl('local cuisine')}—especially fresh ceviche and sweet purple corn juice. <strong>Are we going to climb</strong> up to Machu Picchu at sunrise? YES, 100%! Wish us luck, and drop a comment below: where <strong>are you going to travel</strong> next?
+                        </p>
+                    </article>
+                </div>
+            `;
+        }
+
+        function openVocabModal(wordText) {
+            const normalized = wordText.toLowerCase();
+            const found = VOCAB_LIST.find(v => v.word.toLowerCase() === normalized);
+            if (!found) return;
+            document.getElementById('modalEmoji').textContent = found.emoji;
+            document.getElementById('modalWord').textContent = found.word;
+            document.getElementById('modalPhonetic').textContent = found.phonetic;
+            document.getElementById('modalDef').textContent = found.def;
+            document.getElementById('modalExample').textContent = `"${found.example}"`;
+            const modal = document.getElementById('vocabModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeVocabModal() {
+            const modal = document.getElementById('vocabModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // --- STAGE 6: POST-READING ---
+        function renderStage6PostReading() {
+            const tfQuestions = [
+                { q: "Maya is going to travel completely solo without anyone else.", ans: "False" },
+                { q: "Maya and Leo are only taking one backpack each.", ans: "True" },
+                { q: "The bullet train ticket to Mount Fuji cost $120.", ans: "Not Given" },
+                { q: "On Day 1 in Tokyo, they are going to climb Mount Fuji immediately.", ans: "False" },
+                { q: "They plan to watch the sunrise at Machu Picchu.", ans: "True" }
+            ];
+
+            return `
+                <div class="space-y-6">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-sand-200">
+                        <h3 class="font-serif text-xl font-bold text-ocean-900 mb-2">Part A: True, False, or Not Given?</h3>
+                        <p class="text-sm text-slate-600 mb-5">Check your understanding of Maya's travel vlog script.</p>
+
+                        <div class="space-y-3">
+                            ${tfQuestions.map((item, idx) => {
+                                const userChoice = state.postReadingAnswers[idx];
+                                return `
+                                    <div class="p-4 rounded-2xl bg-sand-50 border border-sand-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                                        <span class="text-sm sm:text-base font-medium text-ocean-900">${idx + 1}. ${item.q}</span>
+                                        <div class="flex items-center gap-2 shrink-0">
+                                            ${['True', 'False', 'Not Given'].map(opt => {
+                                                let cls = 'bg-white border-sand-300 text-slate-700 hover:border-ocean-600';
+                                                if (state.postReadingChecked) {
+                                                    if (opt === item.ans) cls = 'bg-emerald-600 border-emerald-600 text-white font-bold';
+                                                    else if (userChoice === opt) cls = 'bg-rose-500 border-rose-500 text-white';
+                                                } else if (userChoice === opt) {
+                                                    cls = 'bg-ocean-700 border-ocean-700 text-white font-semibold';
+                                                }
+                                                return `<button onclick="setPostReading(${idx}, '${opt}')" class="px-3 py-1.5 rounded-xl text-xs border transition ${cls}">${opt}</button>`;
+                                            }).join('')}
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        <div class="mt-5 flex items-center gap-3">
+                            <button onclick="checkPostReading()" class="px-5 py-2.5 rounded-xl bg-coral-500 hover:bg-coral-600 text-white font-semibold text-sm transition">
+                                Check Comprehension
+                            </button>
+                            <button onclick="resetPostReading()" class="px-4 py-2.5 rounded-xl bg-sand-200 text-ocean-900 font-semibold text-sm transition">
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Critical Thinking / Teen Discussion -->
+                    <div class="bg-ocean-900 text-sand-50 rounded-3xl p-6 sm:p-8 shadow-md">
+                        <h3 class="font-serif text-xl font-bold text-coral-400 mb-3">💬 Part B: Over to You! (Discussion)</h3>
+                        <ul class="space-y-3 text-sm sm:text-base text-sand-100">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-coral-400 font-bold">1.</span>
+                                <span>Which part of Maya's itinerary sounds cooler: <strong>Tokyo</strong> or <strong>Peru</strong>? Why?</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-coral-400 font-bold">2.</span>
+                                <span>Maya prefers going <em>off the beaten path</em> instead of tourist spots. Do you agree with her?</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-coral-400 font-bold">3.</span>
+                                <span>Look back at the bold verbs in Maya's blog (<em>"are going to fly", "aren't going to do"</em>). Why does she use this form?</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            `;
+        }
+
+        function setPostReading(idx, val) {
+            if (state.postReadingChecked) return;
+            state.postReadingAnswers[idx] = val;
+            renderCurrentStage();
+        }
+        function checkPostReading() {
+            state.postReadingChecked = true;
+            showToast("Answers checked! Review any green highlights.", "📖");
+            renderCurrentStage();
+        }
+        function resetPostReading() {
+            state.postReadingAnswers = {};
+            state.postReadingChecked = false;
+            renderCurrentStage();
+        }
+
+        // --- STAGE 7: GRAMMAR ('BE GOING TO') ---
+        function renderStage7Grammar() {
+            const tabs = [
+                { id: 'rules', label: '1. Grammar Rules', icon: 'book' },
+                { id: 'controlled', label: '2. Controlled Fill-in', icon: 'check-circle' },
+                { id: 'semi', label: '3. Fix & Unscramble', icon: 'wrench' },
+                { id: 'freer', label: '4. Itinerary Builder', icon: 'map-pin' }
+            ];
+
+            let content = '';
+
+            if (state.grammarTab === 'rules') {
+                content = `
+                    <div class="space-y-5">
+                        <div class="p-5 rounded-2xl bg-sand-100 border border-sand-300">
+                            <h3 class="font-serif text-lg font-bold text-ocean-900 mb-1">When do we use <span class="text-coral-600">be going to</span>?</h3>
+                            <p class="text-sm sm:text-base text-slate-700">
+                                We use <strong>am / is / are + going to + base verb</strong> to talk about <strong>future plans and intentions</strong> that we have already decided before speaking.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+                                <span class="text-xs font-bold uppercase text-emerald-700">➕ Affirmative</span>
+                                <p class="text-sm font-bold text-slate-900 mt-2">Subject + am/is/are + going to + verb</p>
+                                <ul class="text-xs sm:text-sm text-slate-700 mt-2 space-y-1">
+                                    <li>• I<strong>'m going to pack</strong> light.</li>
+                                    <li>• She<strong>'s going to try</strong> sushi.</li>
+                                    <li>• We<strong>'re going to fly</strong> to Peru.</li>
+                                </ul>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200">
+                                <span class="text-xs font-bold uppercase text-rose-700">➖ Negative</span>
+                                <p class="text-sm font-bold text-slate-900 mt-2">Subject + 'm not / isn't / aren't + going to + verb</p>
+                                <ul class="text-xs sm:text-sm text-slate-700 mt-2 space-y-1">
+                                    <li>• I<strong>'m not going to take</strong> a suitcase.</li>
+                                    <li>• He <strong>isn't going to stay</strong> in a hotel.</li>
+                                    <li>• They <strong>aren't going to sleep</strong> early.</li>
+                                </ul>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200">
+                                <span class="text-xs font-bold uppercase text-sky-700">❓ Questions</span>
+                                <p class="text-sm font-bold text-slate-900 mt-2">(Wh-) + Am/Is/Are + subject + going to + verb?</p>
+                                <ul class="text-xs sm:text-sm text-slate-700 mt-2 space-y-1">
+                                    <li>• <strong>Are</strong> you <strong>going to vlog</strong> it?</li>
+                                    <li>• Where <strong>is</strong> she <strong>going to go</strong>?</li>
+                                    <li>• Yes, I am. / No, I'm not.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-ocean-900 text-sand-50 flex items-start gap-3">
+                            <span class="text-2xl">🎧</span>
+                            <div class="text-xs sm:text-sm">
+                                <strong class="text-coral-400">Real Teen English Tip ("gonna"):</strong> In fast spoken English, songs, and YouTube vlogs, native speakers often pronounce <em>"going to"</em> as <strong>"gonna"</strong> (/ˈɡʌn.ə/) — e.g., <em>"I'm gonna explore Tokyo!"</em> Just remember: never write <em>gonna</em> in school exams!
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (state.grammarTab === 'controlled') {
+                const sentences = [
+                    { pre: "1. I ", verb: "(pack)", post: " only one small backpack for the trip.", ans: ["am going to pack", "'m going to pack"] },
+                    { pre: "2. Leo ", verb: "(not / stay)", post: " in a boring tourist resort.", ans: ["is not going to stay", "isn't going to stay"] },
+                    { pre: "3. ", verb: "(you / try)", post: " the spicy street food in Bangkok?", ans: ["are you going to try"] },
+                    { pre: "4. My friends and I ", verb: "(take)", post: " the night train to Scotland.", ans: ["are going to take", "'re going to take"] },
+                    { pre: "5. Maya ", verb: "(not / buy)", post: " expensive souvenirs at the airport.", ans: ["is not going to buy", "isn't going to buy"] }
+                ];
+
+                content = `
+                    <p class="text-sm text-slate-600 mb-4">
+                        <strong>Controlled Practice:</strong> Complete the sentences with the correct form of <strong>be going to</strong> + the verb in brackets.
+                    </p>
+                    <div class="space-y-3">
+                        ${sentences.map((s, idx) => {
+                            const val = state.grammarControlled[idx];
+                            const isCorrect = s.ans.includes(val.trim().toLowerCase());
+                            return `
+                                <div class="p-4 rounded-2xl bg-sand-50 border border-sand-200 text-sm sm:text-base">
+                                    <span>${s.pre}</span>
+                                    <input type="text" value="${val}" oninput="state.grammarControlled[${idx}] = this.value"
+                                        placeholder="${s.verb}"
+                                        class="mx-1 px-3 py-1.5 rounded-lg border text-sm font-semibold w-48 focus:outline-none ${
+                                            state.grammarControlledChecked
+                                                ? (isCorrect ? 'border-emerald-500 bg-emerald-50 text-emerald-800' : 'border-rose-500 bg-rose-50 text-rose-800')
+                                                : 'border-sand-300 bg-white focus:border-ocean-600'
+                                        }" />
+                                    <span>${s.post}</span>
+                                    ${state.grammarControlledChecked && !isCorrect ? `<span class="block text-xs text-emerald-700 font-bold mt-1">✓ Answer: ${s.ans[0]}</span>` : ''}
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                    <div class="mt-5 flex gap-3">
+                        <button onclick="checkGrammarControlled()" class="px-5 py-2.5 rounded-xl bg-coral-500 hover:bg-coral-600 text-white font-semibold text-sm transition">Check Answers</button>
+                        <button onclick="state.grammarControlled=['','','','','']; state.grammarControlledChecked=false; renderCurrentStage();" class="px-4 py-2.5 rounded-xl bg-sand-200 text-ocean-900 font-semibold text-sm">Reset</button>
+                    </div>
+                `;
+            } else if (state.grammarTab === 'semi') {
+                const tasks = [
+                    { scrambled: "explore / going / tomorrow / We / Tokyo / to / are .", ans: "we are going to explore tokyo tomorrow." },
+                    { scrambled: "take / He / big suitcase / going / isn't / a / to .", ans: "he isn't going to take a big suitcase." },
+                    { scrambled: "visit / Machu Picchu / going / they / Are / to ?", ans: "are they going to visit machu picchu?" }
+                ];
+
+                content = `
+                    <p class="text-sm text-slate-600 mb-4">
+                        <strong>Semi-Controlled Practice:</strong> Put the scrambled words in the correct order (don't forget capital letters and punctuation!).
+                    </p>
+                    <div class="space-y-4">
+                        ${tasks.map((t, idx) => {
+                            const val = state.grammarUnscramble[idx];
+                            const cleanUser = val.trim().toLowerCase().replace(/\s+/g, ' ');
+                            const ok = cleanUser === t.ans;
+                            return `
+                                <div class="p-4 rounded-2xl bg-sand-50 border border-sand-200">
+                                    <div class="text-xs font-mono text-ocean-700 bg-white px-3 py-1.5 rounded-lg border border-sand-200 inline-block mb-2">
+                                        🔀 ${t.scrambled}
+                                    </div>
+                                    <input type="text" value="${val}" oninput="state.grammarUnscramble[${idx}] = this.value"
+                                        placeholder="Type the full sentence..."
+                                        class="w-full px-4 py-2 rounded-xl border text-sm ${
+                                            state.grammarUnscrambleChecked
+                                                ? (ok ? 'border-emerald-500 bg-emerald-50' : 'border-rose-500 bg-rose-50')
+                                                : 'border-sand-300 bg-white'
+                                        }" />
+                                    ${state.grammarUnscrambleChecked && !ok ? `<p class="text-xs text-emerald-700 font-bold mt-1.5">✓ Correct: ${t.ans.charAt(0).toUpperCase() + t.ans.slice(1)}</p>` : ''}
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                    <div class="mt-5 flex gap-3">
+                        <button onclick="state.grammarUnscrambleChecked=true; renderCurrentStage();" class="px-5 py-2.5 rounded-xl bg-coral-500 text-white font-semibold text-sm">Check Sentences</button>
+                        <button onclick="state.grammarUnscramble=['','','']; state.grammarUnscrambleChecked=false; renderCurrentStage();" class="px-4 py-2.5 rounded-xl bg-sand-200 text-ocean-900 font-semibold text-sm">Reset</button>
+                    </div>
+                `;
+            } else if (state.grammarTab === 'freer') {
+                content = `
+                    <p class="text-sm text-slate-600 mb-4">
+                        <strong>Freer Practice — Dream Trip Builder:</strong> Fill in your own ideas below to auto-generate your personal travel plan using <em>be going to</em>!
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-ocean-800 mb-1">🌍 Dream Destination</label>
+                            <input type="text" value="${state.dreamPlan.dest}" oninput="state.dreamPlan.dest=this.value" placeholder="e.g., Seoul, South Korea" class="w-full px-3.5 py-2 rounded-xl border border-sand-300 text-sm" />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-ocean-800 mb-1">🚄 How are you going to travel?</label>
+                            <input type="text" value="${state.dreamPlan.transport}" oninput="state.dreamPlan.transport=this.value" placeholder="e.g., fly by plane and take high-speed trains" class="w-full px-3.5 py-2 rounded-xl border border-sand-300 text-sm" />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-ocean-800 mb-1">📸 Must-see Landmark / Activity</label>
+                            <input type="text" value="${state.dreamPlan.landmark}" oninput="state.dreamPlan.landmark=this.value" placeholder="e.g., visit N Seoul Tower at night" class="w-full px-3.5 py-2 rounded-xl border border-sand-300 text-sm" />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-ocean-800 mb-1">🍜 Local Cuisine to Try</label>
+                            <input type="text" value="${state.dreamPlan.food}" oninput="state.dreamPlan.food=this.value" placeholder="e.g., eat Korean street tteokbokki" class="w-full px-3.5 py-2 rounded-xl border border-sand-300 text-sm" />
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-bold uppercase text-rose-700 mb-1">🚫 Something you are NOT going to do</label>
+                            <input type="text" value="${state.dreamPlan.notGoing}" oninput="state.dreamPlan.notGoing=this.value" placeholder="e.g., wake up late or waste time on my phone" class="w-full px-3.5 py-2 rounded-xl border border-sand-300 text-sm" />
+                        </div>
+                    </div>
+
+                    <button onclick="generateDreamPlan()" class="px-5 py-2.5 rounded-xl bg-ocean-700 hover:bg-ocean-800 text-white font-semibold text-sm shadow-sm transition">
+                        ✨ Generate My Travel Vlog Script
+                    </button>
+
+                    ${state.generatedPlan ? `
+                        <div class="mt-5 p-5 rounded-2xl bg-ocean-900 text-sand-50 border-l-4 border-coral-500">
+                            <div class="text-xs font-bold uppercase text-coral-400 mb-1">Your Custom Script (Read Aloud!):</div>
+                            <p class="text-sm sm:text-base leading-relaxed">${state.generatedPlan}</p>
+                        </div>
+                    ` : ''}
+                `;
+            }
+
+            return `
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-sand-200">
+                    <div class="flex flex-wrap gap-2 pb-5 mb-6 border-b border-sand-200">
+                        ${tabs.map(t => `
+                            <button onclick="state.grammarTab='${t.id}'; renderCurrentStage();" class="flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition ${
+                                state.grammarTab === t.id
+                                    ? 'bg-ocean-700 text-white'
+                                    : 'bg-sand-100 text-ocean-800 hover:bg-sand-200'
+                            }">
+                                <i data-lucide="${t.icon}" class="w-4 h-4"></i>
+                                <span>${t.label}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                    ${content}
+                </div>
+            `;
+        }
+
+        function checkGrammarControlled() {
+            state.grammarControlledChecked = true;
+            renderCurrentStage();
+        }
+
+        function generateDreamPlan() {
+            const d = state.dreamPlan;
+            const dest = d.dest || "Iceland";
+            const trans = d.transport || "fly there and rent a campervan";
+            const land = d.landmark || "see the Northern Lights";
+            const food = d.food || "try authentic local cuisine";
+            const notG = d.notGoing || "pack a heavy suitcase";
+
+            state.generatedPlan = `"Hey guys! Next summer, I'm going to travel to <strong>${dest}</strong>! We're going to <strong>${trans}</strong>. My number one goal on the itinerary is that I'm going to <strong>${land}</strong>, and of course I'm going to <strong>${food}</strong>. Best of all, I'm NOT going to <strong>${notG}</strong>!"`;
+            renderCurrentStage();
+        }
+
+        // --- STAGE 8: SPEAKING ---
+        function renderStage8Speaking() {
+            const cards = [
+                {
+                    badge: "Challenge 1 • Budget Backpacker",
+                    title: "The $500 Weekend Challenge",
+                    task: "You have $500 and 3 days to visit a European city. Pitch your itinerary to your audience! Mention how you are going to travel, what landmark you're going to see, and how you're going to save money."
+                },
+                {
+                    badge: "Challenge 2 • Adventure Vlogger",
+                    title: "Off The Beaten Path Expedition",
+                    task: "You are going to spend a week in the mountains or jungle. Explain what you are going to pack light, what local cuisine you're going to try, and one scary thing you aren't going to do!"
+                },
+                {
+                    badge: "Challenge 3 • Time-Travel Tourist",
+                    title: "2050 Space & World Tour",
+                    task: "It's the year 2050! Describe your futuristic world trip using 'be going to'. Which countries or landmarks are you going to visit, and how fast is the transport going to be?"
+                }
+            ];
+
+            const activeCard = cards[state.speakingPromptIdx];
+
+            return `
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-sand-200">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                        <p class="text-slate-600 text-sm sm:text-base">
+                            🎙️ <strong>60-Second Vlogger Pitch:</strong> Pick a challenge card, start the countdown timer, and speak without stopping!
+                        </p>
+                        <div class="flex gap-1.5">
+                            ${cards.map((_, i) => `
+                                <button onclick="state.speakingPromptIdx=${i}; resetTimer(); renderCurrentStage();" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+                                    state.speakingPromptIdx === i ? 'bg-ocean-700 text-white' : 'bg-sand-100 text-ocean-800'
+                                }">Card ${i + 1}</button>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Prompt Card -->
+                        <div class="lg:col-span-2 p-6 rounded-3xl bg-gradient-to-br from-sand-100 to-sand-200/70 border border-sand-300 flex flex-col justify-between">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-coral-500 text-white">${activeCard.badge}</span>
+                                <h3 class="font-serif text-2xl font-bold text-ocean-900 mt-3 mb-2">${activeCard.title}</h3>
+                                <p class="text-slate-800 text-sm sm:text-base leading-relaxed">${activeCard.task}</p>
+                            </div>
+
+                            <div class="mt-6 pt-4 border-t border-sand-300">
+                                <span class="text-xs font-bold uppercase text-ocean-800 block mb-2">🧰 Useful Vlogger Phrases:</span>
+                                <div class="flex flex-wrap gap-2 text-xs">
+                                    <span class="px-2.5 py-1 rounded-lg bg-white text-ocean-900 font-medium">"First, we're going to..."</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-white text-ocean-900 font-medium">"I'm definitely going to pack light because..."</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-white text-ocean-900 font-medium">"We aren't going to miss..."</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Countdown Timer Widget -->
+                        <div class="p-6 rounded-3xl bg-ocean-900 text-white flex flex-col items-center justify-center text-center">
+                            <span class="text-xs font-bold uppercase tracking-widest text-coral-400 mb-2">Vlogger Timer</span>
+                            <div id="timerDisplay" class="font-mono text-5xl font-bold my-3 text-sand-50">
+                                00:${state.timerSeconds < 10 ? '0' + state.timerSeconds : state.timerSeconds}
+                            </div>
+                            <div class="flex items-center gap-2 mt-3">
+                                <button onclick="toggleTimer()" id="timerToggleBtn" class="px-4 py-2 rounded-xl bg-coral-500 hover:bg-coral-600 text-white text-xs font-bold transition">
+                                    ${state.timerRunning ? 'Pause' : 'Start 60s'}
+                                </button>
+                                <button onclick="resetTimer()" class="px-3 py-2 rounded-xl bg-ocean-700 hover:bg-ocean-600 text-sand-100 text-xs font-bold transition">
+                                    Reset
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleTimer() {
+            if (state.timerRunning) {
+                stopTimer();
+            } else {
+                state.timerRunning = true;
+                state.timerInterval = setInterval(() => {
+                    if (state.timerSeconds > 0) {
+                        state.timerSeconds--;
+                        const disp = document.getElementById('timerDisplay');
+                        if (disp) disp.textContent = `00:${state.timerSeconds < 10 ? '0' + state.timerSeconds : state.timerSeconds}`;
+                    } else {
+                        stopTimer();
+                        showToast("Time's up! Great speaking performance!", "🎉");
+                    }
+                }, 1000);
+            }
+            const btn = document.getElementById('timerToggleBtn');
+            if (btn) btn.textContent = state.timerRunning ? 'Pause' : 'Start 60s';
+        }
+
+        function stopTimer() {
+            state.timerRunning = false;
+            clearInterval(state.timerInterval);
+        }
+
+        function resetTimer() {
+            stopTimer();
+            state.timerSeconds = 60;
+            const disp = document.getElementById('timerDisplay');
+            if (disp) disp.textContent = "01:00";
+            const btn = document.getElementById('timerToggleBtn');
+            if (btn) btn.textContent = "Start 60s";
+        }
+
+        // --- STAGE 9: WRAP-UP / DIGITAL PASSPORT ---
+        function renderStage9WrapUp() {
+            const checklistItems = [
+                "I learned 8 new travel words & phrases (itinerary, landmark, jet lag, etc.).",
+                "I read Maya's travel vlog and understood future plans.",
+                "I can use 'be going to' (+ / - / ?) to talk about my own future plans."
+            ];
+
+            return `
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-sand-200">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                        <!-- Left: Self-Reflection & Exit Ticket -->
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-coral-600">Exit Ticket</span>
+                            <h3 class="font-serif text-2xl font-bold text-ocean-900 mt-1 mb-4">Your Travel Passport Reflection</h3>
+
+                            <div class="space-y-2.5 mb-5">
+                                ${checklistItems.map((item, idx) => `
+                                    <label class="flex items-start gap-3 p-3 rounded-xl bg-sand-50 border border-sand-200 cursor-pointer hover:bg-sand-100 transition">
+                                        <input type="checkbox" ${state.wrapChecklist[idx] ? 'checked' : ''} onchange="state.wrapChecklist[${idx}] = this.checked"
+                                            class="mt-1 w-4 h-4 accent-ocean-700 rounded" />
+                                        <span class="text-xs sm:text-sm text-slate-800">${item}</span>
+                                    </label>
+                                `).join('')}
+                            </div>
+
+                            <div class="mb-5">
+                                <label class="block text-xs font-bold uppercase text-ocean-800 mb-1.5">
+                                    ✍️ One REAL thing you are going to do this weekend:
+                                </label>
+                                <input type="text" value="${state.weekendPlan}" oninput="state.weekendPlan = this.value"
+                                    placeholder="This weekend, I'm going to..."
+                                    class="w-full px-4 py-2.5 rounded-xl border border-sand-300 text-sm focus:outline-none focus:border-ocean-600" />
+                            </div>
+
+                            <button onclick="stampPassport()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-coral-500 hover:bg-coral-600 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+                                <i data-lucide="stamp" class="w-4 h-4"></i>
+                                <span>Stamp My Digital Passport!</span>
+                            </button>
+                        </div>
+
+                        <!-- Right: Aesthetic Digital Passport Card -->
+                        <div class="rounded-3xl bg-ocean-900 text-sand-50 p-6 sm:p-7 border-4 border-ocean-700 shadow-xl relative overflow-hidden">
+                            <div class="flex items-center justify-between border-b border-ocean-700 pb-4 mb-4">
+                                <div>
+                                    <span class="text-[10px] font-mono uppercase tracking-widest text-coral-400">Official Student Document</span>
+                                    <h4 class="font-serif text-xl font-bold tracking-wide">GLOBAL EXPLORER PASSPORT</h4>
+                                </div>
+                                <i data-lucide="globe" class="w-8 h-8 text-sand-300"></i>
+                            </div>
+
+                            <div class="space-y-2 text-xs font-mono text-sand-200">
+                                <div>LEVEL: <span class="text-white font-bold">TEEN A2+ / B1</span></div>
+                                <div>MODULE: <span class="text-white font-bold">WORLD TRAVEL & BE GOING TO</span></div>
+                                <div>WEEKEND PLAN: <span class="text-coral-300">${state.weekendPlan || "Pending entry..."}</span></div>
+                            </div>
+
+                            <!-- Stamp Area -->
+                            <div class="mt-6 h-32 rounded-2xl border-2 border-dashed border-ocean-600 flex items-center justify-center relative bg-ocean-800/40">
+                                ${state.passportStamped ? `
+                                    <div class="stamp-animate border-4 border-coral-400 text-coral-400 rounded-2xl px-5 py-2.5 text-center transform -rotate-12 select-none">
+                                        <div class="text-[10px] font-mono font-bold tracking-widest uppercase">Lesson Completed</div>
+                                        <div class="font-serif text-xl font-extrabold tracking-wider">APPROVED ✈️</div>
+                                        <div class="text-[10px] font-mono">100% READY TO TRAVEL</div>
+                                    </div>
+                                ` : `
+                                    <span class="text-xs text-ocean-400 font-mono">Click "Stamp My Digital Passport" to certify</span>
+                                `}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function stampPassport() {
+            state.passportStamped = true;
+            showToast("Passport stamped! Amazing work today!", "🛂");
+            renderCurrentStage();
+        }
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
